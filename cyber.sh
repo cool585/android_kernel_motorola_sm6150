@@ -93,7 +93,7 @@ show_help() {
     echo -e "${BOLD}Options:${NC}"
     echo "  -d, --device <dev>      Target device(s) (comma-separated or repeated)"
     echo "  -c, --clean             Clean out directory before building"
-    echo "  -k, --ksu               Build kernel with KernelSU + SusFS (manipvlator/KernelSU)"
+    echo "  -k, --ksu               Build kernel with KernelSU + SusFS (MasMasBertelur/KernelSU)"
     echo "      --no-ksu            Build standard kernel without KernelSU (overrides branch/env)"
     echo "  -m, --menuconfig        Launch kernel menuconfig interface (single-device only)"
     echo "  -u, --update-toolchain  Update Neutron-Clang toolchain via antman"
@@ -263,7 +263,7 @@ echo -e " Target Device(s) : ${GREEN}${BOLD}${TARGET_DEVICES[*]}${NC}"
 echo -e " Kernel Root      : ${KERNEL_ROOT}"
 echo -e " Kernel Ver       : ${GREEN}${CLEAN_VER}${NC}"
 echo -e " Out Directory    : ${OUT_DIR}"
-echo -e " KernelSU         : $([ "${ENABLE_KSU}" -eq 1 ] && echo -e "${GREEN}${BOLD}Enabled (manipvlator/KernelSU)${NC}" || echo -e "${YELLOW}Disabled${NC}")"
+echo -e " KernelSU         : $([ "${ENABLE_KSU}" -eq 1 ] && echo -e "${GREEN}${BOLD}Enabled (MasMasBertelur/KernelSU)${NC}" || echo -e "${YELLOW}Disabled${NC}")"
 echo -e " Build Threads    : $(nproc --all)"
 echo "--------------------------------------------------"
 
@@ -406,15 +406,15 @@ fi
 
 # Setup or unwire KernelSU + SusFS
 if [ "${ENABLE_KSU}" -eq 1 ]; then
-    echo -e "${CYAN}${BOLD}[INFO]: Setting up KernelSU (manipvlator/KernelSU) + SusFS...${NC}"
+    echo -e "${CYAN}${BOLD}[INFO]: Setting up KernelSU (MasMasBertelur/KernelSU) + SusFS...${NC}"
     if [ -d "${KERNEL_ROOT}/KernelSU/.git" ]; then
-        echo -e "${BLUE}[INFO]: Updating KernelSU to latest manipvlator/KernelSU main...${NC}"
-        git -C "${KERNEL_ROOT}/KernelSU" fetch --depth=1 https://github.com/manipvlator/KernelSU.git main
+        echo -e "${BLUE}[INFO]: Updating KernelSU to latest MasMasBertelur/KernelSU main...${NC}"
+        git -C "${KERNEL_ROOT}/KernelSU" fetch --depth=1 https://github.com/MasMasBertelur/KernelSU.git main
         git -C "${KERNEL_ROOT}/KernelSU" checkout -B main FETCH_HEAD
     else
-        echo -e "${YELLOW}[INFO]: Cloning KernelSU from https://github.com/manipvlator/KernelSU.git...${NC}"
+        echo -e "${YELLOW}[INFO]: Cloning KernelSU from https://github.com/MasMasBertelur/KernelSU.git...${NC}"
         rm -rf "${KERNEL_ROOT}/KernelSU"
-        git clone --depth=1 https://github.com/manipvlator/KernelSU.git "${KERNEL_ROOT}/KernelSU"
+        git clone --depth=1 https://github.com/MasMasBertelur/KernelSU.git "${KERNEL_ROOT}/KernelSU"
     fi
 
     # Apply SusFS kernel patch idempotently
